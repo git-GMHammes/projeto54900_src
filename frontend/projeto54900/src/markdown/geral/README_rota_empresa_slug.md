@@ -45,13 +45,27 @@ Slug de empresa não pode, portanto, ser `acesso-negado` nem parecer versão (`v
 4. Em toda rota protegida, `RequireAuth` confere o slug da URL contra o da sessão.
 5. Logout vai para a raiz sem slug. Trocar de empresa = sair e entrar pelo endereço da outra empresa.
 
+### Endereço básico (sem slug) = empresa `default` (2026-11-29)
+
+O `refresh_token` fica numa única chave do `localStorage` por origem, então um login em qualquer empresa vale para todos os
+endereços do mesmo host. Sem regra extra, abrir o endereço básico com a sessão de outra empresa aplicava o template dela e o
+`RequireAuth` redirecionava para o slug da sessão. Agora, em `context/AuthContext.tsx`, quando a URL **não tem slug**
+(`companySlug === null`) e `user.company_slug` é diferente de `default`, o contexto expõe `user = null` (`isAuthenticated = false`):
+o endereço básico age como visitante do `default` (Home e template do `default`, login do `default`). O estado interno, o
+`refresh_token` e a sincronização entre abas não mudam; a sessão da outra empresa continua válida nas abas com slug. Dentro de
+`/<slug>/...` o comportamento anterior (redirecionar para a empresa da sessão) segue igual.
+
 ## 4.1 Home (landing page) por empresa
 
 A rota índice (`/` e `/<slug>`) renderiza `pages/Home/CompanyHome.tsx`, que escolhe a Home pelo slug da URL
 (`companySlug`); sem slug na URL usa `default`. **Estática** (código, sem API) e dentro do `TemplateLayout`.
 
 - Registro: `pages/Home/company/companyHomes.ts` (`COMPANY_HOMES`, slug -> componente).
-- **`default` (`DefaultHome.tsx`)** mantém a página de cards informativos do projeto (`HomePage.tsx`).
+- **`default` (`DefaultHome.tsx`)** mantém a página de cards informativos do projeto (`HomePage.tsx`). Abaixo dos cards, com a largura da
+  página, a Home padrão exibe um **colapse** "Empresas e endereço base" (a bola azul é o botão; o corpo inicia recolhido) com a
+  tabela **Empresa / Endereço base** (`COMPANY_ENDPOINTS`, lista estática das 9 empresas do seed de
+  2026-11-29; endereço = `window.location.origin` + `companyBasePath(slug)`, link para `<base>/<slug>`). Empresa nova exige editar a lista.
+  A mesma Home vale para toda empresa sem Home própria (ex.: `drsergiopsicologo`).
 - **`menezes22001` (`Menezes22001Home.tsx`)** e **`helcio-angelo-70222` (`HelcioAngelo70222Home.tsx`, 2026-11-07)**
   renderizam o dashboard eleitoral (`EleicoesDashboard`); os cargos exibidos são por empresa (ver
   `README_dashboard_eleicoes.md`). Slug com hífen entra entre aspas no `COMPANY_HOMES`.

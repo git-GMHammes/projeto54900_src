@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useAppConfig } from '@/context/AppConfigContext';
 import PageHeader from '@/components/global/PageHeader';
+import { companyBasePath } from '@/config/env';
 
 // Cards informativos: conteudo estatico, nao consultam API nenhuma, sem link.
 const INFO_CARDS = [
@@ -314,6 +315,18 @@ const PRICING_CARD = {
   ],
 };
 
+const COMPANY_ENDPOINTS = [
+  { name: 'DEFAULT', slug: 'default' },
+  { name: 'Tryik ADS', slug: 'tryikads' },
+  { name: 'Dr Sérgio Psicologo', slug: 'drsergiopsicologo' },
+  { name: 'Menezes 22001', slug: 'menezes22001' },
+  { name: 'Hélcio Ângelo', slug: 'helcio-angelo-70222' },
+  { name: 'Eduardo Paes', slug: 'paes55' },
+  { name: 'Alexandre Isquierdo 22077', slug: 'isquierdo22077' },
+  { name: 'João Claudio E Foes', slug: 'jcfroes' },
+  { name: 'SALVINO OLIVEIRA', slug: 'salvino-oliveira' },
+];
+
 export default function HomePage() {
   const { appName, apiVersion } = useAppConfig();
 
@@ -380,6 +393,75 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-12">
+          <div className="card border-0 w-100" style={infoCardShadowStyle}>
+            <div className="card-body p-4">
+              {/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 18:44:19
+Arquivo: c:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\HomePage.tsx
+LINHA ALTERADA - linha 412 neste arquivo editado:
+Era : <div className="d-flex align-items-center gap-3 mb-3">
+Ficou : <div className="d-flex align-items-center gap-3 mb-0">
+Motivo: sem a margem inferior o card recolhido não fica com espaço sobrando abaixo do título; o espaço passa para o corpo (mt-3).
+              */}
+              <div className="d-flex align-items-center gap-3 mb-0">
+                {/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 18:44:19
+Arquivo: c:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\HomePage.tsx
+BLOCO ALTERADO - 12 linhas (421 a 432 neste arquivo editado):
+Era : <span className="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle flex-shrink-0" style={{ width: 48, height: 48 }}> com <i className="bi bi-buildings-fill fs-4" /> dentro, fechado por </span> (6 linhas)
+Ficou : <button type="button" ...> com as mesmas classes (mais border-0), data-bs-toggle="collapse", data-bs-target="#home-empresas-endereco", aria-expanded="false", aria-controls e aria-label, com o mesmo <i> dentro, fechado por </button>
+Motivo: a bola azul vira o botão do colapse da tabela de empresas.
+                */}
+                <button
+                  type="button"
+                  className="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle flex-shrink-0 border-0"
+                  style={{ width: 48, height: 48 }}
+                  data-bs-toggle="collapse"
+                  data-bs-target="#home-empresas-endereco"
+                  aria-expanded="false"
+                  aria-controls="home-empresas-endereco"
+                  aria-label="Mostrar ou ocultar empresas e endereço base"
+                >
+                  <i className="bi bi-buildings-fill fs-4" />
+                </button>
+                <h2 className="h4 fw-semibold mb-0">Empresas e endereço base</h2>
+              </div>
+              {/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 18:44:19
+Arquivo: c:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\HomePage.tsx
+LINHA ALTERADA - linha 443 neste arquivo editado:
+Era : <div className="table-responsive">
+Ficou : <div className="collapse mt-3 table-responsive" id="home-empresas-endereco">
+Motivo: o corpo vira o alvo do colapse e, sem a classe show, inicia recolhido.
+              */}
+              <div className="collapse mt-3 table-responsive" id="home-empresas-endereco">
+                <table className="table table-striped table-hover align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col">Empresa</th>
+                      <th scope="col">Endereço base</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {COMPANY_ENDPOINTS.map((company) => {
+                      const url = `${window.location.origin}${companyBasePath(company.slug)}`;
+                      return (
+                        <tr key={company.slug}>
+                          <td>{company.name}</td>
+                          <td>
+                            <a href={url}>{url}</a>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>

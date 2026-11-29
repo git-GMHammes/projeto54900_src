@@ -44,8 +44,26 @@ import { ApiError, setAccessTokenGetter, setAuthGate, setTokenRefresher } from '
 import { decodeJwt } from '@/utils/jwt';
 import { clear as clearApiDebugLog } from '@/services/apiDebugLog';
 import type { AuthUser } from '@/types/auth';
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 18:51:21
+Arquivo: c:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\context\AuthContext.tsx
+LINHA ADICIONADA - linha 55 neste arquivo editado: import { companySlug } from '@/config/env';
+Antes de : import type { AuthUser } from '@/types/auth';
+Depois de : (linha em branco)
+Motivo: lê o slug da empresa da URL de carga para saber se o endereço é o básico (sem slug).
+*/
+import { companySlug } from '@/config/env';
 
 const REFRESH_TOKEN_KEY = 'projeto54900.refresh_token';
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 18:51:21
+Arquivo: c:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\context\AuthContext.tsx
+LINHA ADICIONADA - linha 66 neste arquivo editado: const DEFAULT_COMPANY_SLUG = 'default';
+Antes de : const REFRESH_TOKEN_KEY = 'projeto54900.refresh_token';
+Depois de : (linha em branco)
+Motivo: slug da empresa DEFAULT, a única cuja sessão vale no endereço básico.
+*/
+const DEFAULT_COMPANY_SLUG = 'default';
 
 /** Renova o access_token este tanto de segundos ANTES de expirar (e nunca com menos de 5 s de espera). */
 const REFRESH_MARGIN_SECONDS = 60;
@@ -390,9 +408,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(fresh);
   }, []);
 
+  /*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 18:51:21
+Arquivo: c:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\context\AuthContext.tsx
+BLOCO ADICIONADO - 2 linhas (419 a 420 neste arquivo editado): const exposedUser = ... ;
+Antes de : (linha em branco, depois de "  }, []);" do refreshUser)
+Depois de :   const value = useMemo<AuthApi>(
+Motivo: no endereço básico (sem slug) a sessão de outra empresa não é exposta: o link básico age como o default (visitante) e o refresh_token segue intacto para as abas com slug.
+  */
+  const exposedUser =
+    companySlug === null && user?.company_slug && user.company_slug !== DEFAULT_COMPANY_SLUG ? null : user;
+
+  /*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 18:51:21
+Arquivo: c:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\context\AuthContext.tsx
+BLOCO ALTERADO - 2 linhas (433 a 434 neste arquivo editado):
+Era : () => ({ user, isAuthenticated: user !== null, bootstrapping, login, logout, refreshUser }),
+      [user, bootstrapping, login, logout, refreshUser],
+Ficou : () => ({ user: exposedUser, isAuthenticated: exposedUser !== null, bootstrapping, login, logout, refreshUser }),
+        [exposedUser, bootstrapping, login, logout, refreshUser],
+Motivo: user e isAuthenticated do contexto passam a refletir o usuário exposto (exposedUser).
+  */
   const value = useMemo<AuthApi>(
-    () => ({ user, isAuthenticated: user !== null, bootstrapping, login, logout, refreshUser }),
-    [user, bootstrapping, login, logout, refreshUser],
+    () => ({ user: exposedUser, isAuthenticated: exposedUser !== null, bootstrapping, login, logout, refreshUser }),
+    [exposedUser, bootstrapping, login, logout, refreshUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

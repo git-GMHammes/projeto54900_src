@@ -46,6 +46,9 @@ A diferença entre empresas está na **Home** (página inicial), descrita abaixo
 | `jcfroes`             | João Claudio E Foes       | http://localhost:54910/jcfroes/v1/login             | dashboard eleitoral 2026         |
 | `salvino-oliveira`    | SALVINO OLIVEIRA          | http://localhost:54910/salvino-oliveira/v1/login    | dashboard eleitoral 2024 e 2026  |
 
+A Home padrão (cards informativos) traz, abaixo dos cards, um colapse (recolhido por padrão, aberto pela bola azul) com a tabela **Empresa / Endereço base** das empresas acima. A lista é
+estática no código (`HomePage.tsx`): empresa nova exige atualizá-la.
+
 O **dashboard eleitoral** mostra votos por município, bairro, zona, local de votação e partido, com ranking por cargo, para os
 candidatos da empresa (ver [`README_dashboard_eleicoes.md`](README_dashboard_eleicoes.md)).
 

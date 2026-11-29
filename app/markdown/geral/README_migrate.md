@@ -444,6 +444,8 @@ cliente `mysql`).
 
 **Seed dividido (2026-11-29):** nenhum arquivo de seed pode passar de 100 MB. O `202611291751_seed_table.sql` único foi substituído pela pasta `202611291751_seed_table/codeigniter54900_db/` (92 `.sql`, um por tabela, DELETE + INSERT; o maior tem 39 MB). A classe `SeedTable202611291750` lê todos em ordem alfabética (cada arquivo desliga `FOREIGN_KEY_CHECKS`, a ordem não importa). Sem arquivo de seed, e portanto vazias após o migrate: `bu_votos_1t_RJ_2026`, `bu_votos_2t_RJ_2024` e `bu_votos_2t_RJ_2026`.
 
+**Views sem função de janela (2026-11-29, MySQL 5.7 da KingHost):** `view_dash_2024_votos_bairro`, `_municipio` e `_zona` usam `sum(qt_votos) OVER (PARTITION BY ds_cargo, nr_votavel)` no DEV (MySQL 8), o que dá erro 1064 na KingHost. No `202611291752_replace_view.sql` a janela foi trocada por `join` com o total pré-agregado (`t.qt_total`); o gerador `Redmine/SCRIPTS/Py/20261129180301_migrate_views_build.py` faz a troca sozinho. Resultado conferido igual ao da view original (linhas, soma de `qt_votos` e de `pct_votos_estado`). As 3 views no DEV continuam com a janela (não alteradas). Ao gerar um REMAKE novo, rodar a checagem `OVER (` no `.sql` de views.
+
 Checagem rápida antes de subir (deve retornar 0 ocorrências):
 ```bash
 grep -niE "regexp_replace|with recursive|DEFAULT \(json_array|json_table|utf8mb4_0900| over ?\(|row_number|dense_rank|json_arrayagg" \
