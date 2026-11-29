@@ -567,6 +567,7 @@ inativo e sem empresa: a Menezes usa o Template 2 com o cabeçalho e o rodapé d
 - [`README_menu.md`](geral/README_menu.md) — como a navbar e a árvore administrativa de menu (`temp_nav`/`temp_menu`) são montadas.
 - [`README_mapa.md`](geral/README_mapa.md) — componentes react-leaflet (MapView, MapLinksPanel...), rotas `/v1/map`, serviços `map*` e como qualquer módulo usa o mapa.
 - [`README_SVG_2026.md`](geral/README_SVG_2026.md) — módulo SVG-2026 (duplicata do `svg-map`) para a empresa Menezes 22001: arquivos, banco, usuários e regra de menu.
+- [`README_companies_summary.md`](geral/README_companies_summary.md) — resumo das empresas cadastradas: link de acesso no localhost, Home/ferramentas de cada uma e usuários por papel.
 - [`README_dashboard_eleicoes.md`](geral/README_dashboard_eleicoes.md) — dashboard eleitoral das Homes menezes22001, helcio-angelo-70222 e paes55 (vários candidatos por cargo): ECharts, views `view_dash_*`, cargos por empresa, arquivos e regras.
 - [`README_modal.md`](geral/README_modal.md) — padrão de modal centralizado e controlado por estado React.
 - [`README_suporte_porta_54910.md`](geral/README_suporte_porta_54910.md) — porta 54910 ocupada no `npm run dev`: causa (WSL espelhado) e solução `wsl --shutdown`.

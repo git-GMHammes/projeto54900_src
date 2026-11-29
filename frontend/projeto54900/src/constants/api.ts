@@ -36,9 +36,9 @@ export const API_GROUPS = {
   auth: 'auth',
   userManager: 'user-manager',
   userManagerView: 'user-manager-view',
-  eleicoes2026Candidato22001View: 'eleicoes2026-candidato-22001-view',
-  eleicoes2026Candidato22001MunicipioView: 'eleicoes2026-candidato-22001-municipio-view',
-  eleicoes2026Candidato22001BairroView: 'eleicoes2026-candidato-22001-bairro-view',
+  eleicoes2026Votos1t2tRjView: 'eleicoes2026-votos-1t-2t-rj-view',
+  eleicoes2026Votos1t2tRjMunicipioView: 'eleicoes2026-votos-1t-2t-rj-municipio-view',
+  eleicoes2026Votos1t2tRjBairroView: 'eleicoes2026-votos-1t-2t-rj-bairro-view',
   eleicoes2026DashResumoGeralView: 'eleicoes2026-dash-resumo-geral-view',
   eleicoes2026DashEleitoradoMunicipioView: 'eleicoes2026-dash-eleitorado-municipio-view',
   eleicoes2026DashEleitoradoZonaView: 'eleicoes2026-dash-eleitorado-zona-view',
@@ -51,6 +51,22 @@ export const API_GROUPS = {
   eleicoes2026DashRankingMunicipioView: 'eleicoes2026-dash-ranking-municipio-view',
   eleicoes2026DashRankingZonaView: 'eleicoes2026-dash-ranking-zona-view',
   eleicoes2026DashRankingBairroView: 'eleicoes2026-dash-ranking-bairro-view',
+  eleicoes2024Votos1t2tRjView: 'eleicoes2024-votos-1t-2t-rj-view',
+  eleicoes2024Votos1t2tRjMunicipioView: 'eleicoes2024-votos-1t-2t-rj-municipio-view',
+  eleicoes2024Votos1t2tRjBairroView: 'eleicoes2024-votos-1t-2t-rj-bairro-view',
+  eleicoes2024DashVotosMunicipioView: 'eleicoes2024-dash-votos-municipio-view',
+  eleicoes2024DashVotosBairroView: 'eleicoes2024-dash-votos-bairro-view',
+  /*
+  CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+  Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\constants\api.ts
+  BLOCO ADICIONADO - 3 linhas (67 a 69 neste arquivo editado): eleicoes2024DashResumoGeralView, eleicoes2024DashVotosZonaView e eleicoes2024DashVotosLocalVotacaoView
+  Antes de :   eleicoes2024DashVotosBairroView: 'eleicoes2024-dash-votos-bairro-view',
+  Depois de :   userProfiles: 'user-profiles',
+  Motivo: nomear os 3 grupos novos de 2024 que o dashboard da Home salvino-oliveira consulta (resumo, zona, local de votacao).
+  */
+  eleicoes2024DashResumoGeralView: 'eleicoes2024-dash-resumo-geral-view',
+  eleicoes2024DashVotosZonaView: 'eleicoes2024-dash-votos-zona-view',
+  eleicoes2024DashVotosLocalVotacaoView: 'eleicoes2024-dash-votos-local-votacao-view',
   userProfiles: 'user-profiles',
   userRoles: 'user-roles',
   uploadManager: 'upload-manager',
@@ -134,14 +150,6 @@ export const API_GROUPS = {
   serviceOrder: 'service-order',
   serviceOrderView: 'service-order-view',
   serviceSummaryView: 'service-summary-view',
-  /*
-  CODE/REVIEW - Gustavo Hammes - 22-11-2026 - 13:55:55
-  Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\constants\api.ts
-  BLOCO ADICIONADO - 16 linhas (145 a 160 neste arquivo editado): comentario "// Health" e as 15 chaves de grupo health* e health*View de API_GROUPS
-  Antes de :   serviceSummaryView: 'service-summary-view',
-  Depois de :   sgd: 'sgd',
-  Motivo: registrar os 15 grupos da API do modulo Health para os services; sem eles API_GROUPS.health* nao existe.
-  */
   // Health — saude: registro profissional, paciente, prontuario, receita, exame, sinais vitais, alergia e identidade (api/v1/health-*)
   healthRegistrations: 'health-registrations',
   healthRegistrationsView: 'health-registrations-view',

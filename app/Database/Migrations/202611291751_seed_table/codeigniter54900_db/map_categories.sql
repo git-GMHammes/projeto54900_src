@@ -1,0 +1,19 @@
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET NAMES utf8 */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+DELETE FROM `map_categories`;
+INSERT INTO `map_categories` (`id`, `company_id`, `map_manager_id`, `map_icon_id`, `name`, `slug`, `color`, `sort_order`, `status`, `created_at`, `updated_at`, `deleted_at`) VALUES
+	(6, 1, 21, NULL, 'Categoria ktiq2', 'categoria-ktiq2_20261011181351', '#dabcd9', 16, 'active', '2026-10-11 18:13:59', '2026-10-17 21:54:54', '2026-10-17 21:54:54'),
+	(7, 1, 29, 4, 'Eng Novo', 'eng-novo_20261017222722', '#E6E6FA', 1, 'active', '2026-10-17 22:27:55', '2026-10-17 22:57:04', NULL);
+
+/*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
+/*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
+/*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40111 SET SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;

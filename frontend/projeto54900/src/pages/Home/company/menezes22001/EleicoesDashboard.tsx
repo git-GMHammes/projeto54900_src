@@ -7,7 +7,15 @@ import { useMemo, useState, type ReactNode } from 'react';
 import EChart from '@/components/charts/EChart';
 
 import { donutBuild, gaugeBuild, heatmapBuild, type Metrica, scatterBuild, topMunicipiosBuild, treemapBuild } from './chartOptions';
-import { CARGO_INICIAL, CARGOS, type Cargo, fmtInt, fmtPct, idDe } from './dashFormat';
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\company\menezes22001\EleicoesDashboard.tsx
+LINHA ALTERADA - linha 18 neste arquivo editado:
+Era : import { CARGO_INICIAL, CARGOS, type Cargo, fmtInt, fmtPct, idDe } from './dashFormat';
+Ficou : import { CAMPANHAS, CARGO_INICIAL, CARGOS, type Cargo, fmtInt, fmtPct, idDe } from './dashFormat';
+Motivo: o cabecalho passa a mostrar os anos das campanhas exibidas pela empresa (2024 e 2026 na salvino-oliveira).
+*/
+import { CAMPANHAS, CARGO_INICIAL, CARGOS, type Cargo, fmtInt, fmtPct, idDe } from './dashFormat';
 import KpiCard from './KpiCard';
 import RankingBairros from './RankingBairros';
 import { useDashboardData } from './useDashboardData';
@@ -72,8 +80,25 @@ export default function EleicoesDashboard() {
   const scatter = useMemo(() => (data ? scatterBuild(data.locais) : null), [data]);
 
   const resumoDe = (id: Cargo) => data?.resumo.find((r) => idDe(r.cargo, r.numero) === id);
-  // Base do eleitorado (mesma para todos): o primeiro candidato exibido que tem resumo.
-  const base = CARGOS.map((c) => resumoDe(c.id)).find((r) => r !== undefined);
+  /*
+  CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+  Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\company\menezes22001\EleicoesDashboard.tsx
+  LINHA ALTERADA - linha 97 neste arquivo editado:
+  Era :   // Base do eleitorado (mesma para todos): o primeiro candidato exibido que tem resumo.
+  Ficou :   // Base do eleitorado: a do candidato selecionado (2024 = municipio da candidatura; 2026 = estado); senao o primeiro com resumo.
+  LINHA ALTERADA - linha 98 neste arquivo editado:
+  Era :   const base = CARGOS.map((c) => resumoDe(c.id)).find((r) => r !== undefined);
+  Ficou :   const base = resumoDe(cargo) ?? CARGOS.map((c) => resumoDe(c.id)).find((r) => r !== undefined);
+  BLOCO ADICIONADO - 3 linhas (99 a 101 neste arquivo editado): comentario, anosTexto e subtituloEleitorado; a segunda:   const anosTexto = CAMPANHAS.join(' e ');
+  Antes de :   const base = resumoDe(cargo) ?? ...   (linha alterada acima)
+  Depois de :   const principal = CARGOS.find((c) => c.principal);
+  Motivo: com duas campanhas o eleitorado difere por ano; nas demais empresas todas as linhas tem a mesma base, entao o resultado nao muda.
+  */
+  // Base do eleitorado: a do candidato selecionado (2024 = municipio da candidatura; 2026 = estado); senao o primeiro com resumo.
+  const base = resumoDe(cargo) ?? CARGOS.map((c) => resumoDe(c.id)).find((r) => r !== undefined);
+  // Anos das campanhas exibidas (ex.: "2024 e 2026") e subtitulo do medidor conforme a base de cada ano.
+  const anosTexto = CAMPANHAS.join(' e ');
+  const subtituloEleitorado = CAMPANHAS.length > 1 ? 'Quanto do eleitorado votou em cada campanha (2024: município da candidatura; 2026: estado)' : 'Quanto do eleitorado do estado votou em cada candidatura';
   const principal = CARGOS.find((c) => c.principal);
   // Texto do cabecalho conforme os cargos exibidos pela empresa (ex.: "A (Presidente), B (Governador) e C (...)").
   const descricoes = CARGOS.map((c) => c.descricao);
@@ -88,9 +113,20 @@ export default function EleicoesDashboard() {
           <div className="col-lg-8">
             <div className="text-uppercase small fw-semibold opacity-75">
               <i className="bi bi-bar-chart-line-fill me-2" aria-hidden="true" />
-              Painel eleitoral · Rio de Janeiro · 1º turno 2026
+              {/*
+              CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+              Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\company\menezes22001\EleicoesDashboard.tsx
+              LINHA ALTERADA - linha 127 neste arquivo editado:
+              Era :               Painel eleitoral · Rio de Janeiro · 1º turno 2026
+              Ficou :               Painel eleitoral · Rio de Janeiro · 1º turno {anosTexto}
+              LINHA ALTERADA - linha 129 neste arquivo editado:
+              Era :             <h1 className="display-6 fw-bold my-2">Sistema Eleitoral 2026</h1>
+              Ficou :             <h1 className="display-6 fw-bold my-2">Sistema Eleitoral {anosTexto}</h1>
+              Motivo: o titulo mostra os anos das campanhas da empresa (2026 nas demais; 2024 e 2026 na salvino-oliveira).
+              */}
+              Painel eleitoral · Rio de Janeiro · 1º turno {anosTexto}
             </div>
-            <h1 className="display-6 fw-bold my-2">Sistema Eleitoral 2026</h1>
+            <h1 className="display-6 fw-bold my-2">Sistema Eleitoral {anosTexto}</h1>
             <p className="mb-0 opacity-75">
               Votação de {candidatosTexto} cruzada com o eleitorado de {base ? fmtInt(base.municipios) : '—'} municípios, {base ? fmtInt(base.zonas) : '—'} zonas e{' '}
               {base ? fmtInt(base.locais) : '—'} locais de votação.
@@ -155,7 +191,15 @@ export default function EleicoesDashboard() {
 
           <div className="row g-3 mb-3">
             <div className="col-lg-5">
-              <Panel title="Votos sobre o eleitorado" subtitle="Quanto do eleitorado do estado votou em cada candidatura">
+              {/*
+              CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+              Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\company\menezes22001\EleicoesDashboard.tsx
+              LINHA ALTERADA - linha 202 neste arquivo editado:
+              Era :               <Panel title="Votos sobre o eleitorado" subtitle="Quanto do eleitorado do estado votou em cada candidatura">
+              Ficou :               <Panel title="Votos sobre o eleitorado" subtitle={subtituloEleitorado}>
+              Motivo: com duas campanhas a base do eleitorado e o municipio (2024) e o estado (2026); o subtitulo informa isso.
+              */}
+              <Panel title="Votos sobre o eleitorado" subtitle={subtituloEleitorado}>
                 <EChart build={gauge} height={300} />
               </Panel>
             </div>

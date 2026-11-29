@@ -4,8 +4,16 @@ namespace App\Models\V1\Eleicoes2026\DashVotosPartido;
 
 use App\Models\V1\BaseViewModel;
 
+/*
+CODE/REVIEW - Gustavo Hammes - 28-11-2026 - 14:34:08
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\app\Models\V1\Eleicoes2026\DashVotosPartido\SqlViewModel.php
+LINHA ALTERADA - linha 16 neste arquivo editado:
+Era :  * Model da view view_dash_votos_partido — Votos do candidato 22001 por cargo e partido.
+Ficou :  * Model da view view_dash_votos_partido — Votos de cada candidato por cargo e partido.
+Motivo: Modulo renomeado de Candidato22001 para Votos1t2tRj: a tabela agora guarda votos de varios candidatos.
+*/
 /**
- * Model da view view_dash_votos_partido — Votos do candidato 22001 por cargo e partido.
+ * Model da view view_dash_votos_partido — Votos de cada candidato por cargo e partido.
  *
  * Sem coluna id e sem chave unica. Sem company_id: catalogo global, leitura pelo token especial das Eleicoes ou admin.
  */

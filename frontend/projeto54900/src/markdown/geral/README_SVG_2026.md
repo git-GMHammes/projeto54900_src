@@ -22,7 +22,7 @@ Entrada pela URL `/menezes22001/v1/login`.
 ### Empresa Hélcio Ângelo (2026-11-07)
 
 Segunda empresa do módulo, criada a partir da Menezes, **sem o Coronel Menezes** no SVG e no Dashboard; o Dep. Estadual exibido é o próprio **Hélcio Ângelo (70222)** (2026-11-08, carga em
-`eleicoes_2026_votos_1t_2t_22001_RJ`). `eleicoes2026.ts`: `HELCIO` (foto `public/svg-2026/ha_70222.jpg`) em `CANDIDATOS_POR_EMPRESA`; os loaders
+`eleicoes_2026_votos_1t_2t_RJ`). `eleicoes2026.ts`: `HELCIO` (foto `public/svg-2026/ha_70222.jpg`) em `CANDIDATOS_POR_EMPRESA`; os loaders
 (`carregarTotaisMunicipios`, `carregarBairros`, `carregarSecoes`) filtram por `ds_cargo` + `nr_votavel`, pois Menezes e Hélcio são ambos DEPUTADO ESTADUAL.
 
 | Item | Valor |
@@ -61,6 +61,18 @@ Slug `paes55` (id 6). `CANDIDATOS_POR_EMPRESA`: `[PAES, DOUGLAS, GAROTINHO]`, os
 `Paes_55.jpg` e `Garotinho_55.jpg`. Como há **três candidatos no mesmo cargo**, `VotosPorCargo` passou a ser indexado por candidato
 (`chaveVotos` = `ds_cargo|nr_votavel`) e `carregarSecoes` recebe também o `nr_votavel`. `Candidato['chave']` ganhou `paes` e `garotinho`.
 `tsc -b` e ESLint ok; tela **não conferida** (exige login com `paes.admin`).
+
+### Empresa SALVINO OLIVEIRA (2026-11-29)
+
+Slug `salvino-oliveira` (id 10). **Um único candidato, duas campanhas comparadas por ano**: `SALVINO_2024` (VEREADOR 55255, tabela `eleicoes_2024_votos_1t_2t_RJ`)
+e `SALVINO_2026` (DEPUTADO FEDERAL 5525, tabela `eleicoes_2026_votos_1t_2t_RJ`), em `CANDIDATOS_POR_EMPRESA` de `eleicoes2026.ts`.
+`Candidato` ganhou `campanha?: 2024 | 2026` (padrão 2026: as outras empresas não mudam) e `rotulo` ("Campanha 2024"/"Campanha 2026", badge sob o nome).
+`Campanha` escolhe as views: `VIEW_MUNICIPIO`, `VIEW_BAIRRO`, `VIEW_SECAO` e o eleitorado (`DASH_MUNICIPIO`, `DASH_BAIRRO`) têm uma entrada por ano; os services de 2024 são
+`services/v1/eleicoes2024.view.ts` e `eleicoes2024.dash.ts` (backend em `README_modulo_eleicoes2024_mapa.md`, base do backend).
+`carregarTotaisMunicipios` e `carregarBairros` juntam os anos da empresa (as chaves `cargo|numero` e `chave` não colidem); `carregarSecoes` recebe o ano.
+`TotaisMunicipio.eleitores` virou `Record<ano, eleitores>` (o eleitorado difere entre 2024 e 2026). Modal e collapses mostram **dois cards por município**, cada um
+com Bairro → seções (local e endereço) e a linha de % do eleitorado do ano. Os bairros estão 100% preenchidos nos dois anos (0 seções sem bairro).
+Foto própria (2026-11-29): `public/svg-2026/salvino_oliveira.png` (PNG 195x230 com fundo transparente, mostrado em círculo com `object-fit-cover`), nas duas campanhas. Home: `default`. Em 2024 Salvino só tem votos no Rio de Janeiro (60011), 161 bairros. Tela **não conferida** em navegador logado (só `tsc -b`, ESLint e a API).
 
 ## Arquivos do módulo
 
@@ -102,7 +114,7 @@ guardado só em memória em `services/v1/eleicoes2026.public.ts`:
 
 ## Eleições 2026 no mapa (2026-11-04)
 
-Douglas Ruas (22, GOVERNADOR) incluído em 2026-11-07: constante `DOUGLAS` em `eleicoes2026.ts` e entrada em `CANDIDATOS`; modal e collapses percorrem a lista, então não há código por candidato. Os dados vêm das mesmas views (carga na tabela `eleicoes_2026_votos_1t_2t_22001_RJ`, ver README do backend). Candidato novo = novo `Candidato` na lista + foto.
+Douglas Ruas (22, GOVERNADOR) incluído em 2026-11-07: constante `DOUGLAS` em `eleicoes2026.ts` e entrada em `CANDIDATOS`; modal e collapses percorrem a lista, então não há código por candidato. Os dados vêm das mesmas views (carga na tabela `eleicoes_2026_votos_1t_2t_RJ`, ver README do backend). Candidato novo = novo `Candidato` na lista + foto.
 
 O módulo deixou de ser só estático: consome as views do domínio Eleicoes2026
 (ver `app/markdown/geral/README_modulo_eleicoes2026.md`) pelo service `services/v1/eleicoes2026.view.ts`.

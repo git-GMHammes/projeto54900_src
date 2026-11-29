@@ -1,7 +1,15 @@
 // Formatadores e constantes visuais do dashboard de Eleicoes (Home menezes22001). Tudo em pt-BR.
 
 import { companySlug } from '@/config/env';
-import { CARGO_DEPUTADO, CARGO_DEPUTADO_FEDERAL, CARGO_GOVERNADOR, CARGO_PRESIDENTE } from '@/services/v1/eleicoes2026.dash';
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\company\menezes22001\dashFormat.ts
+LINHA ALTERADA - linha 12 neste arquivo editado:
+Era : import { CARGO_DEPUTADO, CARGO_DEPUTADO_FEDERAL, CARGO_GOVERNADOR, CARGO_PRESIDENTE } from '@/services/v1/eleicoes2026.dash';
+Ficou : import { CARGO_DEPUTADO, CARGO_DEPUTADO_FEDERAL, CARGO_GOVERNADOR, CARGO_PRESIDENTE, CARGO_VEREADOR } from '@/services/v1/eleicoes2026.dash';
+Motivo: a campanha 2024 de Salvino Oliveira e de VEREADOR.
+*/
+import { CARGO_DEPUTADO, CARGO_DEPUTADO_FEDERAL, CARGO_GOVERNADOR, CARGO_PRESIDENTE, CARGO_VEREADOR } from '@/services/v1/eleicoes2026.dash';
 
 const INT = new Intl.NumberFormat('pt-BR');
 const COMPACT = new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 });
@@ -18,7 +26,15 @@ export const esc = (s: string): string =>
 /** Candidato selecionado no painel: id = `cargo|numero` (ver idDe). Um cargo pode ter varios candidatos (ex.: Governador na paes55). */
 export type Cargo = string;
 
-type CargoKey = typeof CARGO_PRESIDENTE | typeof CARGO_DEPUTADO | typeof CARGO_DEPUTADO_FEDERAL | typeof CARGO_GOVERNADOR;
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\company\menezes22001\dashFormat.ts
+LINHA ALTERADA - linha 37 neste arquivo editado:
+Era : type CargoKey = typeof CARGO_PRESIDENTE | typeof CARGO_DEPUTADO | typeof CARGO_DEPUTADO_FEDERAL | typeof CARGO_GOVERNADOR;
+Ficou : type CargoKey = typeof CARGO_PRESIDENTE | typeof CARGO_DEPUTADO | typeof CARGO_DEPUTADO_FEDERAL | typeof CARGO_GOVERNADOR | typeof CARGO_VEREADOR;
+Motivo: permitir o candidato VEREADOR (campanha 2024) na lista de candidatos de uma empresa.
+*/
+type CargoKey = typeof CARGO_PRESIDENTE | typeof CARGO_DEPUTADO | typeof CARGO_DEPUTADO_FEDERAL | typeof CARGO_GOVERNADOR | typeof CARGO_VEREADOR;
 type Tone = 'primary' | 'warning' | 'info' | 'success' | 'danger' | 'secondary';
 
 /** Id do candidato a partir da linha das views (ds_cargo + nr_votavel). */
@@ -43,6 +59,16 @@ export interface CargoInfo {
   tone: Tone;
   /** Candidato principal da empresa (abre selecionado e recebe destaque). */
   principal?: boolean;
+  /*
+  CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+  Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\company\menezes22001\dashFormat.ts
+  BLOCO ADICIONADO - 2 linhas (70 a 71 neste arquivo editado): comentario e o campo   campanha?: number;
+  Antes de :   principal?: boolean;
+  Depois de : }
+  Motivo: o mesmo painel pode mostrar candidaturas de anos diferentes (salvino-oliveira: 2024 e 2026); sem o campo vale 2026.
+  */
+  /** Ano da campanha (eleicao) do candidato; sem valor = 2026. Define de quais views vem o dado (2024 ou 2026). */
+  campanha?: number;
 }
 
 type CargoBase = Omit<CargoInfo, 'id'>;
@@ -87,6 +113,19 @@ const CANDIDATOS_POR_EMPRESA: Readonly<Record<string, readonly CargoInfo[]>> = {
     { key: CARGO_DEPUTADO_FEDERAL, numero: '1177', label: 'Dr. Luizinho', candidato: 'Dr. Luizinho (1177) · Dep. Federal', descricao: 'Dr. Luizinho 1177 (Deputado Federal)', color: '#2ecc71', gaugeMax: 2, icon: 'bi-person-fill', tone: 'success' },
     { key: CARGO_DEPUTADO_FEDERAL, numero: '7777', label: 'Sarah Poncio', candidato: 'Sarah Poncio (7777) · Dep. Federal', descricao: 'Sarah Poncio 7777 (Deputado Federal)', color: '#f06595', gaugeMax: 1, icon: 'bi-person-fill', tone: 'danger' },
   ] satisfies CargoBase[]).map(comId),
+  /*
+  CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+  Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\company\menezes22001\dashFormat.ts
+  BLOCO ADICIONADO - 5 linhas (124 a 128 neste arquivo editado): comentario e a entrada   'salvino-oliveira': ([
+  Antes de :   ] satisfies CargoBase[]).map(comId),   (fim da entrada isquierdo22077)
+  Depois de : };
+  Motivo: Home unica da salvino-oliveira com o mesmo candidato em duas campanhas (2024 VEREADOR 55255 e 2026 DEPUTADO FEDERAL 5525).
+  */
+  // salvino-oliveira: Salvino Oliveira em duas campanhas no mesmo painel; 2026 (Dep. Federal 5525) e o principal, 2024 (Vereador 55255) a comparar.
+  'salvino-oliveira': ([
+    { key: CARGO_VEREADOR, numero: '55255', label: 'Campanha 2024', candidato: 'Salvino Oliveira (55255) · Vereador 2024', descricao: 'Salvino Oliveira 55255 (Vereador, 2024)', color: '#ff9f43', gaugeMax: 1, icon: 'bi-clock-history', tone: 'warning', campanha: 2024 },
+    { key: CARGO_DEPUTADO_FEDERAL, numero: '5525', label: 'Campanha 2026', candidato: 'Salvino Oliveira (5525) · Dep. Federal 2026 · principal', descricao: 'Salvino Oliveira 5525 (Deputado Federal, 2026)', color: '#339af0', gaugeMax: 1, icon: 'bi-star-fill', tone: 'primary', principal: true, campanha: 2026 },
+  ] satisfies CargoBase[]).map(comId),
 };
 
 const slug = companySlug ?? '';
@@ -98,6 +137,21 @@ export const CARGOS: readonly CargoInfo[] =
   (cargosDaEmpresa ? TODOS_CARGOS.filter((c) => cargosDaEmpresa.includes(c.key)) : TODOS_CARGOS).map((c) =>
     c.key === CARGO_DEPUTADO && deputadoDaEmpresa ? comId({ ...c, ...deputadoDaEmpresa }) : c,
   );
+
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\Home\company\menezes22001\dashFormat.ts
+BLOCO ADICIONADO - 6 linhas (149 a 154 neste arquivo editado): anoDe, CAMPANHAS e CANDIDATOS_2024; a primeira: /** Ano da campanha do candidato (padrao 2026). ...
+Antes de : (linha em branco, precedida pelo fim de) export const CARGOS
+Depois de : /** A linha da view (cargo + nr_votavel) e de um candidato exibido pela empresa? ...
+Motivo: o hook de dados busca as views de 2024 so quando a empresa tem candidato de 2024, e o cabecalho mostra os anos exibidos.
+*/
+/** Ano da campanha do candidato (padrao 2026). */
+export const anoDe = (c: CargoInfo): number => c.campanha ?? 2026;
+/** Anos das campanhas exibidas pela empresa, em ordem (ex.: [2024, 2026] na salvino-oliveira; [2026] nas demais). */
+export const CAMPANHAS: readonly number[] = [...new Set(CARGOS.map(anoDe))].sort((a, b) => a - b);
+/** Candidatos da empresa cuja campanha e 2024 (lidos das views view_dash_2024_*). */
+export const CANDIDATOS_2024: readonly CargoInfo[] = CARGOS.filter((c) => anoDe(c) === 2024);
 
 /** A linha da view (cargo + nr_votavel) e de um candidato exibido pela empresa? */
 export const ehCandidatoExibido = (cargo: string, numero: string): boolean =>

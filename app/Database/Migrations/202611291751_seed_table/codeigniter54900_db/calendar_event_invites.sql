@@ -1,0 +1,22 @@
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET NAMES utf8 */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+DELETE FROM `calendar_event_invites`;
+INSERT INTO `calendar_event_invites` (`id`, `company_id`, `calendar_event_id`, `user_manager_id`, `email`, `created_by`, `token_hash`, `expires_at`, `used_at`, `created_at`, `updated_at`, `deleted_at`) VALUES
+	(3, 1, 2, NULL, 'sistema.gustavo@gmail.com', 1, 'a03102fe247a165bc2131162f20fd7a0d4a6e701563b75a680af39c3e0916da4', '2026-09-29 17:54:36', NULL, '2026-10-06 10:27:04', '2026-10-06 10:27:04', NULL),
+	(4, 1, 2, NULL, 'habilidade.gustavo@gmail.com', 1, '7092ea2132f17fde06e8a74fceac389a2dcac6c03cfafa538572863593679511', '2026-09-29 18:05:05', '2026-09-26 18:12:28', '2026-10-06 10:27:04', '2026-10-06 10:27:04', NULL),
+	(5, 1, 2, NULL, 'habilidade.gustavo@gmail.com', 1, 'ac4b4f5c3faa9db35673cadeecc6128f008321ff5cd726628c7ada004a5b7f9d', '2026-09-29 18:12:28', '2026-09-26 18:13:20', '2026-10-06 10:27:04', '2026-10-06 10:27:04', NULL),
+	(6, 1, 2, 13, 'habilidade.gustavo@gmail.com', 1, '6b16861397708915694899ff70c74f0cd1e07e00e27d242424bc22ff609d43e4', '2026-09-29 18:13:20', '2026-09-26 18:13:32', '2026-10-06 10:27:04', '2026-10-06 10:27:04', NULL),
+	(8, 1, 6, 15, 'sistema.gustavo@gmail.com', 1, 'b2dbb93831b8c04341d6210d8d9b6995a44209adc8b6246b5b245e4d184e2201', '2026-09-29 18:22:47', '2026-09-26 18:23:26', '2026-10-06 10:27:04', '2026-10-06 10:27:04', NULL);
+
+/*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
+/*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
+/*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40111 SET SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;

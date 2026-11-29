@@ -24,6 +24,15 @@ export const CARGO_PRESIDENTE = 'PRESIDENTE';
 export const CARGO_DEPUTADO = 'DEPUTADO ESTADUAL';
 export const CARGO_DEPUTADO_FEDERAL = 'DEPUTADO FEDERAL';
 export const CARGO_GOVERNADOR = 'GOVERNADOR';
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\services\v1\eleicoes2026.dash.ts
+LINHA ADICIONADA - linha 35 neste arquivo editado: export const CARGO_VEREADOR = 'VEREADOR';
+Antes de : export const CARGO_GOVERNADOR = 'GOVERNADOR';
+Depois de : (linha em branco, seguida de) type Raw = Record<string, unknown>;
+Motivo: a campanha 2024 (Salvino Oliveira, VEREADOR 55255) entra no mesmo dashboard e precisa do ds_cargo das views de 2024.
+*/
+export const CARGO_VEREADOR = 'VEREADOR';
 
 type Raw = Record<string, unknown>;
 

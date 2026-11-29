@@ -22,7 +22,7 @@ $routes->group('api/v1', static function ($routes) {
     // =========================================================================
     // /Eleicoes2026 — Eleicoes 2026 (RJ): um modulo por tabela/view, somente leitura (GET).
     //                 Acesso admin: jwtauth + adminonly por wildcard 'api/v1/eleicoes2026-*/*'
-    //                 em Config/Filters.php. Candidato 22001 em subpasta propria (Candidato22001).
+    //                 em Config/Filters.php. Candidato 22001 em subpasta propria (Votos1t2tRj).
     // =========================================================================
 
     // Token especial (publico) das APIs Eleicoes2026: GET eleicoes-public/token
@@ -42,20 +42,20 @@ $routes->group('api/v1', static function ($routes) {
         require __DIR__ . '/Routes/Api/v1/Eleicoes2026/Eleicoes1TurnoBairro/EndPointView.php';
     });
 
-    $routes->group('eleicoes2026-candidato-22001', static function ($routes) {
-        require __DIR__ . '/Routes/Api/v1/Eleicoes2026/Candidato22001/EndpointTable.php';
+    $routes->group('eleicoes2026-votos-1t-2t-rj', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2026/Votos1t2tRj/EndpointTable.php';
     });
 
-    $routes->group('eleicoes2026-candidato-22001-view', static function ($routes) {
-        require __DIR__ . '/Routes/Api/v1/Eleicoes2026/Candidato22001/EndPointView.php';
+    $routes->group('eleicoes2026-votos-1t-2t-rj-view', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2026/Votos1t2tRj/EndPointView.php';
     });
 
-    $routes->group('eleicoes2026-candidato-22001-municipio-view', static function ($routes) {
-        require __DIR__ . '/Routes/Api/v1/Eleicoes2026/Candidato22001Municipio/EndPointView.php';
+    $routes->group('eleicoes2026-votos-1t-2t-rj-municipio-view', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2026/Votos1t2tRjMunicipio/EndPointView.php';
     });
 
-    $routes->group('eleicoes2026-candidato-22001-bairro-view', static function ($routes) {
-        require __DIR__ . '/Routes/Api/v1/Eleicoes2026/Candidato22001Bairro/EndPointView.php';
+    $routes->group('eleicoes2026-votos-1t-2t-rj-bairro-view', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2026/Votos1t2tRjBairro/EndPointView.php';
     });
 
     $routes->group('eleicoes2026-dash-resumo-geral-view', static function ($routes) {
@@ -104,6 +104,50 @@ $routes->group('api/v1', static function ($routes) {
 
     $routes->group('eleicoes2026-dash-ranking-bairro-view', static function ($routes) {
         require __DIR__ . '/Routes/Api/v1/Eleicoes2026/DashRankingBairro/EndPointView.php';
+    });
+
+    $routes->group('eleicoes2024-votos-1t-2t-rj', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2024/Votos1t2tRj/EndpointTable.php';
+    });
+
+    $routes->group('eleicoes2024-votos-1t-2t-rj-view', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2024/Votos1t2tRj/EndPointView.php';
+    });
+
+    $routes->group('eleicoes2024-votos-1t-2t-rj-municipio-view', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2024/Votos1t2tRjMunicipio/EndPointView.php';
+    });
+
+    $routes->group('eleicoes2024-votos-1t-2t-rj-bairro-view', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2024/Votos1t2tRjBairro/EndPointView.php';
+    });
+
+    $routes->group('eleicoes2024-dash-votos-municipio-view', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2024/DashVotosMunicipio/EndPointView.php';
+    });
+
+    $routes->group('eleicoes2024-dash-votos-bairro-view', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2024/DashVotosBairro/EndPointView.php';
+    });
+
+    /*
+    CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:07:37
+    Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\app\Config\Routes.php
+    BLOCO ADICIONADO - 11 linhas (141 a 151 neste arquivo editado): 3 grupos eleicoes2024-dash-*-view (resumo geral, zona, local de votacao); o primeiro: $routes->group('eleicoes2024-dash-resumo-geral-view', static function ($routes) {
+    Antes de :     });   (fim do grupo eleicoes2024-dash-votos-bairro-view)
+    Depois de : (linha em branco, seguida de)     // =========================================================================
+    Motivo: registrar as rotas dos 3 modulos novos de Eleicoes2024 lidos pelo dashboard da Home salvino-oliveira; sem os grupos as views nao tem API.
+    */
+    $routes->group('eleicoes2024-dash-resumo-geral-view', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2024/DashResumoGeral/EndPointView.php';
+    });
+
+    $routes->group('eleicoes2024-dash-votos-zona-view', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2024/DashVotosZona/EndPointView.php';
+    });
+
+    $routes->group('eleicoes2024-dash-votos-local-votacao-view', static function ($routes) {
+        require __DIR__ . '/Routes/Api/v1/Eleicoes2024/DashVotosLocalVotacao/EndPointView.php';
     });
 
     // =========================================================================
@@ -838,14 +882,6 @@ $routes->group('api/v1', static function ($routes) {
         require __DIR__ . '/Routes/Api/v1/Service/ServiceSummary/EndPointView.php';
     });
 
-    /*
-    CODE/REVIEW - Gustavo Hammes - 22-11-2026 - 13:21:07
-    Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\app\Config\Routes.php
-    BLOCO ADICIONADO - 68 linhas (849 a 916 neste arquivo editado): da linha de divisao "    // =====" que abre o comentario "// /Health — Modulo Health (Saude)" ate o "    });" do grupo health-user-identity-view
-    Antes de : (linha em branco, precedida por) "    });" do grupo service-summary-view
-    Depois de : (linha em branco, seguida de) "    // ========================================================================="
-    Motivo: registrar os 15 grupos de rota do modulo Health (7 de tabela e 8 de view); sem eles as 198 rotas nao existem.
-    */
     // =========================================================================
     // /Health — Modulo Health (Saude): 7 tabelas (health_registrations, health_patients,
     //        health_records, health_prescriptions, health_exams, health_vitals,

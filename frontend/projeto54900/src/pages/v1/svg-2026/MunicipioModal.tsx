@@ -7,7 +7,15 @@
 
 import ThemePortal from '@/components/template/ThemePortal';
 
-import { CANDIDATOS, chaveVotos, COL_CANDIDATO, formatarPctEleitorado, formatarVotos, urlFoto, type TotaisMunicipio, type VotosPorCargo } from './eleicoes2026';
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:40:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\MunicipioModal.tsx
+LINHA ALTERADA - linha 18 neste arquivo editado:
+Era : import { CANDIDATOS, chaveVotos, COL_CANDIDATO, formatarPctEleitorado, formatarVotos, urlFoto, type TotaisMunicipio, type VotosPorCargo } from './eleicoes2026';
+Ficou : import { campanhaDe, CANDIDATOS, chaveVotos, COL_CANDIDATO, formatarPctEleitorado, formatarVotos, urlFoto, type TotaisMunicipio, type VotosPorCargo } from './eleicoes2026';
+Motivo: usar o ano da campanha de cada candidato para escolher o eleitorado.
+*/
+import { campanhaDe, CANDIDATOS, chaveVotos, COL_CANDIDATO, formatarPctEleitorado, formatarVotos, urlFoto, type TotaisMunicipio, type VotosPorCargo } from './eleicoes2026';
 
 interface Props {
   nomeMunicipio: string;
@@ -54,14 +62,41 @@ export default function MunicipioModal({ nomeMunicipio, totaisMunicipio, totalRj
                               height={96}
                             />
                             <div className="fw-semibold mt-2">{c.nome}</div>
+{/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:40:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\MunicipioModal.tsx
+LINHA ADICIONADA - linha 73 neste arquivo editado: {c.rotulo && <div className="badge text-bg-secondary">{c.rotulo}</div>}
+Antes de :                             <div className="fw-semibold mt-2">{c.nome}</div>
+Depois de :                             <div className="text-muted small">{c.cargo} · {c.numero}</div>
+Motivo: mostrar a campanha (2024/2026) quando o mesmo candidato tem mais de uma.
+*/}
+                            {c.rotulo && <div className="badge text-bg-secondary">{c.rotulo}</div>}
                             <div className="text-muted small">{c.cargo} · {c.numero}</div>
                           </div>
                           <div className="mt-2 small text-muted">Votos em {nomeMunicipio}</div>
                           <div className="fs-3 fw-bold">{formatarVotos(totaisMunicipio?.votos[chaveVotos(c)] ?? 0)}</div>
-                          {totaisMunicipio && totaisMunicipio.eleitores > 0 && (
+{/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:40:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\MunicipioModal.tsx
+LINHA ALTERADA - linha 86 neste arquivo editado:
+Era :                           {totaisMunicipio && totaisMunicipio.eleitores > 0 && (
+Ficou :                           {totaisMunicipio && (totaisMunicipio.eleitores[campanhaDe(c)] ?? 0) > 0 && (
+Motivo: o eleitorado e por ano de campanha.
+*/}
+                          {totaisMunicipio && (totaisMunicipio.eleitores[campanhaDe(c)] ?? 0) > 0 && (
                             <div className="small text-muted">
-                              {formatarPctEleitorado(totaisMunicipio.votos[chaveVotos(c)] ?? 0, totaisMunicipio.eleitores)} do
-                              eleitorado ({formatarVotos(totaisMunicipio.eleitores)} eleitores)
+{/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:40:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\MunicipioModal.tsx
+BLOCO ALTERADO - 2 linhas (98 a 99 neste arquivo editado):
+Era : {formatarPctEleitorado(totaisMunicipio.votos[chaveVotos(c)] ?? 0, totaisMunicipio.eleitores)} do
+Era : eleitorado ({formatarVotos(totaisMunicipio.eleitores)} eleitores)
+Ficou : {formatarPctEleitorado(totaisMunicipio.votos[chaveVotos(c)] ?? 0, totaisMunicipio.eleitores[campanhaDe(c)] ?? 0)} do
+Ficou : eleitorado ({formatarVotos(totaisMunicipio.eleitores[campanhaDe(c)] ?? 0)} eleitores)
+Motivo: percentual e total de eleitores do ano da campanha.
+*/}
+                              {formatarPctEleitorado(totaisMunicipio.votos[chaveVotos(c)] ?? 0, totaisMunicipio.eleitores[campanhaDe(c)] ?? 0)} do
+                              eleitorado ({formatarVotos(totaisMunicipio.eleitores[campanhaDe(c)] ?? 0)} eleitores)
                             </div>
                           )}
                           <hr />

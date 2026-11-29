@@ -2,7 +2,7 @@
 
 ---
 
-# Dashboard de Eleições 2026 — Home da empresa `menezes22001` (e helcio-angelo-70222, paes55)
+# Dashboard de Eleições 2026 — Home da empresa `menezes22001` (e helcio-angelo-70222, paes55, isquierdo22077, jcfroes, salvino-oliveira com 2024 + 2026)
 
 Criado em 2026-11-05. Título da Home: "Sistema Eleitoral 2026". Painel eleitoral na Home `/menezes22001`, **sem login**: lê as views `view_dash_*` do domínio
 Eleicoes2026 pelo token especial (`typ=eleicoes`, ver `services/v1/eleicoes2026.public.ts` e o README do backend
@@ -90,6 +90,29 @@ Medidores: Alexandre 0–1%, Dr. Luizinho 0–2%, Sarah 0–1%. Conferido em Chr
 
 Conferido em tela (Chrome headless, 2026-11-08): Paes 28,83% do eleitorado, Douglas Ruas 33,22%, Garotinho 2,13%; `tsc -b` e ESLint sem erro.
 Medidores: Paes e Ruas 0–100%, Garotinho 0–10%.
+
+## Duas campanhas no mesmo painel — `salvino-oliveira` (2026-11-29)
+
+**Uma Home única** (`SalvinoOliveiraHome.tsx`, registrada em `companyHomes.ts`) com o mesmo candidato em duas eleições:
+
+| Botão | Candidato | Views | Base do eleitorado |
+| ----- | --------- | ----- | ------------------ |
+| Campanha 2024 | Salvino Oliveira, VEREADOR 55255 | `view_dash_2024_*` (grupos `eleicoes2024-dash-*-view`) | município do Rio (5.009.373 eleitores, 12.218 seções) |
+| Campanha 2026 (principal) | Salvino Oliveira, DEPUTADO FEDERAL 5525 | `view_dash_*` (grupos `eleicoes2026-dash-*-view`) | estado (12.857.000 eleitores) |
+
+- `dashFormat.ts`: `CargoInfo.campanha` (ano; sem valor = 2026), `CARGO_VEREADOR` em `CargoKey`, entrada `'salvino-oliveira'` em
+  `CANDIDATOS_POR_EMPRESA`, e os derivados `anoDe()`, `CAMPANHAS` (anos exibidos) e `CANDIDATOS_2024`.
+- `useDashboardData.ts`: se `CANDIDATOS_2024` não está vazio, lê também as 5 views de 2024 (`services/v1/eleicoes2024.dash.ts`:
+  `fetchDashResumo2024`, `fetchDashVotosMunicipio2024`, `fetchDashVotosZona2024`, `fetchDashVotosBairro2024`, `fetchDashVotosLocais2024`)
+  e **soma** as linhas às de 2026. Como o painel separa candidatos por `cargo + numero`, VEREADOR 55255 não colide com DEP. FEDERAL 5525.
+  Empresas sem candidato de 2024 não fazem chamada extra.
+- `EleicoesDashboard.tsx`: título e faixa com os anos (`CAMPANHAS`: "2024 e 2026" aqui; "2026" nas demais); a **base do eleitorado**
+  (KPIs Eleitores, Municípios, Zonas, Locais e o texto do cabeçalho) segue o **candidato selecionado** (nas demais empresas todas as linhas
+  têm a mesma base, então nada muda); o subtítulo do medidor avisa que 2024 é sobre o município e 2026 sobre o estado.
+- Conferido em tela (2026-11-29, `localhost:54910/salvino-oliveira`): Campanha 2026 = 26.932 votos (0,21%), 92 municípios, 165 zonas;
+  Campanha 2024 = 27.062 votos (0,54%), 5.009.373 eleitores, 1 município, 49 zonas, 1.440 locais, ranking com 161 bairros
+  (Cidade de Deus 7.112). `/jcfroes` segue "Sistema Eleitoral 2026" sem chamadas de 2024. Modo claro e celular não conferidos.
+- **Desempenho:** as views de 2026 levam ~4 a 10 s cada no DEV; a Home fica em esqueleto até todas responderem (vale para todas as empresas).
 
 ## Regras e cuidados
 

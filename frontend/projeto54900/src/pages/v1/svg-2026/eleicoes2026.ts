@@ -6,21 +6,35 @@
 
 import { companySlug, env } from '@/config/env';
 import {
-  eleicoes2026Candidato22001BairroView,
-  eleicoes2026Candidato22001MunicipioView,
-  eleicoes2026Candidato22001View,
+  eleicoes2024Votos1t2tRjBairroView,
+  eleicoes2024Votos1t2tRjMunicipioView,
+  eleicoes2024Votos1t2tRjView,
+  eleicoes2026Votos1t2tRjBairroView,
+  eleicoes2026Votos1t2tRjMunicipioView,
+  eleicoes2026Votos1t2tRjView,
 } from '@/services/v1';
+import { fetchDashVotosBairro2024, fetchDashVotosMunicipio2024 } from '@/services/v1/eleicoes2024.dash';
 import { fetchDashVotosBairro, fetchDashVotosMunicipio } from '@/services/v1/eleicoes2026.dash';
 import { normalizeList } from '@/utils/apiResult';
 
+/** Campanha (ano da eleicao) de um candidato: decide a tabela/views consultadas. Padrao: 2026. */
+export type Campanha = 2024 | 2026;
+
 export interface Candidato {
-  chave: 'menezes' | 'flavio' | 'douglas' | 'helcio' | 'paes' | 'garotinho' | 'isquierdo' | 'luizinho' | 'sarah';
+  chave: 'menezes' | 'flavio' | 'douglas' | 'helcio' | 'paes' | 'garotinho' | 'isquierdo' | 'luizinho' | 'sarah' | 'salvino2024' | 'salvino2026';
   nome: string;
   cargo: string;
   numero: string;
   /** Foto 200x200 (~10 KB) em public/svg-2026/. */
   foto: string;
+  /** Ano da campanha; sem valor vale 2026 (todas as empresas anteriores). */
+  campanha?: Campanha;
+  /** Texto exibido sob o nome quando o mesmo candidato tem mais de uma campanha (ex.: "Campanha 2024"). */
+  rotulo?: string;
 }
+
+/** Ano da campanha do candidato (2026 quando nao informado). */
+export const campanhaDe = (c: Candidato): Campanha => c.campanha ?? 2026;
 
 export const MENEZES: Candidato = { chave: 'menezes', nome: 'Coronel Menezes', cargo: 'DEPUTADO ESTADUAL', numero: '22001', foto: 'menezes_22001.jpg' };
 export const FLAVIO: Candidato = { chave: 'flavio', nome: 'Flávio Bolsonaro', cargo: 'PRESIDENTE', numero: '22', foto: 'flavio_22.jpg' };
@@ -31,6 +45,33 @@ export const GAROTINHO: Candidato = { chave: 'garotinho', nome: 'Garotinho', car
 export const ISQUIERDO: Candidato = { chave: 'isquierdo', nome: 'Alexandre Isquierdo', cargo: 'DEPUTADO ESTADUAL', numero: '22077', foto: 'isquierdo_22077_200.png' };
 export const LUIZINHO: Candidato = { chave: 'luizinho', nome: 'Dr. Luizinho', cargo: 'DEPUTADO FEDERAL', numero: '1177', foto: 'luizinho_1177_200.jpg' };
 export const SARAH: Candidato = { chave: 'sarah', nome: 'Sarah Poncio', cargo: 'DEPUTADO FEDERAL', numero: '7777', foto: 'sarah_7777_200.jpg' };
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:14:39
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\eleicoes2026.ts
+LINHA ALTERADA - linha 56 neste arquivo editado:
+Era : // Salvino Oliveira: o MESMO candidato em duas campanhas (numeros e cargos diferentes). Sem foto propria ainda: usa sem_foto.svg.
+Ficou : // Salvino Oliveira: o MESMO candidato em duas campanhas (numeros e cargos diferentes). Foto propria: salvino_oliveira.png.
+Motivo: o comentario dizia que nao havia foto propria; agora ha.
+*/
+// Salvino Oliveira: o MESMO candidato em duas campanhas (numeros e cargos diferentes). Foto propria: salvino_oliveira.png.
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:14:39
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\eleicoes2026.ts
+LINHA ALTERADA - linha 65 neste arquivo editado:
+Era : export const SALVINO_2024: Candidato = { chave: 'salvino2024', nome: 'Salvino Oliveira', cargo: 'VEREADOR', numero: '55255', foto: 'sem_foto.svg', campanha: 2024, rotulo: 'Campanha 2024' };
+Ficou : export const SALVINO_2024: Candidato = { chave: 'salvino2024', nome: 'Salvino Oliveira', cargo: 'VEREADOR', numero: '55255', foto: 'salvino_oliveira.png', campanha: 2024, rotulo: 'Campanha 2024' };
+Motivo: usar a foto propria do Salvino (PNG com fundo transparente) no lugar da imagem reserva.
+*/
+export const SALVINO_2024: Candidato = { chave: 'salvino2024', nome: 'Salvino Oliveira', cargo: 'VEREADOR', numero: '55255', foto: 'salvino_oliveira.png', campanha: 2024, rotulo: 'Campanha 2024' };
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:14:39
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\eleicoes2026.ts
+LINHA ALTERADA - linha 74 neste arquivo editado:
+Era : export const SALVINO_2026: Candidato = { chave: 'salvino2026', nome: 'Salvino Oliveira', cargo: 'DEPUTADO FEDERAL', numero: '5525', foto: 'sem_foto.svg', campanha: 2026, rotulo: 'Campanha 2026' };
+Ficou : export const SALVINO_2026: Candidato = { chave: 'salvino2026', nome: 'Salvino Oliveira', cargo: 'DEPUTADO FEDERAL', numero: '5525', foto: 'salvino_oliveira.png', campanha: 2026, rotulo: 'Campanha 2026' };
+Motivo: usar a foto propria do Salvino (PNG com fundo transparente) no lugar da imagem reserva.
+*/
+export const SALVINO_2026: Candidato = { chave: 'salvino2026', nome: 'Salvino Oliveira', cargo: 'DEPUTADO FEDERAL', numero: '5525', foto: 'salvino_oliveira.png', campanha: 2026, rotulo: 'Campanha 2026' };
 
 /** Candidatos exibidos por empresa (slug da URL). Empresa sem entrada usa a lista completa. */
 const CANDIDATOS_POR_EMPRESA: Readonly<Record<string, Candidato[]>> = {
@@ -42,15 +83,25 @@ const CANDIDATOS_POR_EMPRESA: Readonly<Record<string, Candidato[]>> = {
   isquierdo22077: [ISQUIERDO, LUIZINHO, SARAH],
   // jcfroes: Douglas Ruas (Governador 22, principal) com Flavio Bolsonaro (Presidente 22) e Eduardo Paes (Governador 55).
   jcfroes: [DOUGLAS, FLAVIO, PAES],
+  // salvino-oliveira: Salvino Oliveira, campanha 2024 (VEREADOR 55255) e campanha 2026 (DEPUTADO FEDERAL 5525).
+  'salvino-oliveira': [SALVINO_2024, SALVINO_2026],
 };
 
 export const CANDIDATOS: Candidato[] = CANDIDATOS_POR_EMPRESA[companySlug ?? ''] ?? [MENEZES, FLAVIO, DOUGLAS];
 
 /** Coluna Bootstrap de cada card conforme a quantidade de candidatos (3 -> 4, 2 -> 6). */
 /** A linha da view pertence a um candidato exibido pela empresa (cargo + numero)? */
-function ehCandidatoDaEmpresa(l: Record<string, unknown>): boolean {
-  return CANDIDATOS.some((c) => c.cargo === txt(l.ds_cargo) && c.numero === txt(l.nr_votavel));
+function ehCandidatoDaEmpresa(l: Record<string, unknown>, campanha: Campanha): boolean {
+  return CANDIDATOS.some((c) => campanhaDe(c) === campanha && c.cargo === txt(l.ds_cargo) && c.numero === txt(l.nr_votavel));
 }
+
+/** Campanhas (anos) usadas pelos candidatos da empresa, sem repeticao. */
+const campanhasDaEmpresa = (): Campanha[] => [...new Set(CANDIDATOS.map(campanhaDe))];
+const VIEW_MUNICIPIO = { 2024: eleicoes2024Votos1t2tRjMunicipioView, 2026: eleicoes2026Votos1t2tRjMunicipioView } as const;
+const VIEW_BAIRRO = { 2024: eleicoes2024Votos1t2tRjBairroView, 2026: eleicoes2026Votos1t2tRjBairroView } as const;
+const VIEW_SECAO = { 2024: eleicoes2024Votos1t2tRjView, 2026: eleicoes2026Votos1t2tRjView } as const;
+const DASH_MUNICIPIO = { 2024: fetchDashVotosMunicipio2024, 2026: fetchDashVotosMunicipio } as const;
+const DASH_BAIRRO = { 2024: fetchDashVotosBairro2024, 2026: fetchDashVotosBairro } as const;
 
 export const COL_CANDIDATO = CANDIDATOS.length >= 3 ? 4 : 12 / Math.max(CANDIDATOS.length, 1);
 
@@ -65,7 +116,7 @@ export interface TotaisMunicipio {
   nome: string;
   votos: VotosPorCargo;
   /** Eleitores aptos do municipio (view_dash_votos_municipio); 0 quando indisponivel. */
-  eleitores: number;
+  eleitores: Record<number, number>;
 }
 
 export interface BairroVotos {
@@ -113,15 +164,15 @@ async function buscarTudo(
   return todas;
 }
 
-/** Totais de votos por municipio (chave = codigo TSE) e o total do RJ. */
-export async function carregarTotaisMunicipios(): Promise<{
+/** Totais de votos por municipio (chave = codigo TSE) e o total do RJ, de UMA campanha (ano). */
+async function carregarTotaisAno(ano: Campanha): Promise<{
   porMunicipio: Record<string, TotaisMunicipio>;
   totalRj: VotosPorCargo;
 }> {
   const [linhas, eleitorado] = await Promise.all([
-    buscarTudo((f, p) => eleicoes2026Candidato22001MunicipioView.find(f, p), {}, 'qt_votos'),
+    buscarTudo((f, p) => VIEW_MUNICIPIO[ano].find(f, p), {}, 'qt_votos'),
     // O eleitorado e complemento: se falhar, o modal segue mostrando so os votos.
-    fetchDashVotosMunicipio().catch((err: unknown) => {
+    DASH_MUNICIPIO[ano]().catch((err: unknown) => {
       console.warn('[Svg2026] Eleitorado por municipio indisponivel:', err);
       return [];
     }),
@@ -130,7 +181,7 @@ export async function carregarTotaisMunicipios(): Promise<{
   for (const e of eleitorado) eleitoresPorMunicipio[e.cd] = e.eleitores;
   const porMunicipio: Record<string, TotaisMunicipio> = {};
   const totalRj: VotosPorCargo = {};
-  for (const l of linhas.filter(ehCandidatoDaEmpresa)) {
+  for (const l of linhas.filter((x) => ehCandidatoDaEmpresa(x, ano))) {
     const cdTse = txt(l.cd_municipio);
     const cargo = `${txt(l.ds_cargo)}|${txt(l.nr_votavel)}`;
     const votos = num(l.qt_votos);
@@ -138,7 +189,7 @@ export async function carregarTotaisMunicipios(): Promise<{
       cdTse,
       nome: txt(l.nm_municipio),
       votos: {},
-      eleitores: eleitoresPorMunicipio[cdTse] ?? 0,
+      eleitores: { [ano]: eleitoresPorMunicipio[cdTse] ?? 0 },
     };
     atual.votos[cargo] = (atual.votos[cargo] ?? 0) + votos;
     porMunicipio[cdTse] = atual;
@@ -147,33 +198,56 @@ export async function carregarTotaisMunicipios(): Promise<{
   return { porMunicipio, totalRj };
 }
 
+/** Totais de votos por municipio (chave = codigo TSE) e o total do RJ, juntando todas as campanhas da empresa. */
+export async function carregarTotaisMunicipios(): Promise<{
+  porMunicipio: Record<string, TotaisMunicipio>;
+  totalRj: VotosPorCargo;
+}> {
+  const parciais = await Promise.all(campanhasDaEmpresa().map(carregarTotaisAno));
+  const porMunicipio: Record<string, TotaisMunicipio> = {};
+  const totalRj: VotosPorCargo = {};
+  for (const parcial of parciais) {
+    for (const [cdTse, totais] of Object.entries(parcial.porMunicipio)) {
+      const atual = porMunicipio[cdTse];
+      if (atual) {
+        Object.assign(atual.votos, totais.votos);
+        Object.assign(atual.eleitores, totais.eleitores);
+      } else {
+        porMunicipio[cdTse] = totais;
+      }
+    }
+    Object.assign(totalRj, parcial.totalRj);
+  }
+  return { porMunicipio, totalRj };
+}
+
 /** Eleitores por bairro (chave: codigo TSE do municipio + bairro em maiusculas), carregados uma unica vez. */
-let cacheEleitoresBairro: Promise<Map<string, number>> | null = null;
+const cacheEleitoresBairro: Partial<Record<Campanha, Promise<Map<string, number>>>> = {};
 
 function chaveBairro(cdTse: string, bairro: string): string {
   return `${cdTse}|${bairro.trim().toUpperCase()}`;
 }
 
-function eleitoresPorBairro(): Promise<Map<string, number>> {
-  cacheEleitoresBairro ??= fetchDashVotosBairro()
+function eleitoresPorBairro(ano: Campanha): Promise<Map<string, number>> {
+  cacheEleitoresBairro[ano] ??= DASH_BAIRRO[ano]()
     .then((linhas) => new Map(linhas.map((l) => [chaveBairro(l.cd, l.bairro), l.eleitores] as const)))
     .catch((err: unknown) => {
       // O eleitorado e complemento: sem ele a linha de percentual some. Na proxima abertura tenta de novo.
       console.warn('[Svg2026] Eleitorado por bairro indisponivel:', err);
-      cacheEleitoresBairro = null;
+      delete cacheEleitoresBairro[ano];
       return new Map<string, number>();
     });
-  return cacheEleitoresBairro;
+  return cacheEleitoresBairro[ano] ?? Promise.resolve(new Map<string, number>());
 }
 
-/** Bairros de um municipio com os votos de cada candidato, cada lista do maior para o menor. */
-export async function carregarBairros(cdTse: string): Promise<Record<Candidato['chave'], BairroVotos[]>> {
+/** Bairros de um municipio com os votos de cada candidato de UMA campanha (ano), cada lista do maior para o menor. */
+async function carregarBairrosAno(cdTse: string, ano: Campanha): Promise<Record<Candidato['chave'], BairroVotos[]>> {
   const [linhas, eleitores] = await Promise.all([
-    buscarTudo((f, p) => eleicoes2026Candidato22001BairroView.find(f, p), { cd_municipio: cdTse }, 'qt_votos'),
-    eleitoresPorBairro(),
+    buscarTudo((f, p) => VIEW_BAIRRO[ano].find(f, p), { cd_municipio: cdTse }, 'qt_votos'),
+    eleitoresPorBairro(ano),
   ]);
-  const resultado: Record<Candidato['chave'], BairroVotos[]> = { menezes: [], flavio: [], douglas: [], helcio: [], paes: [], garotinho: [], isquierdo: [], luizinho: [], sarah: [] };
-  for (const c of CANDIDATOS) {
+  const resultado: Record<Candidato['chave'], BairroVotos[]> = { menezes: [], flavio: [], douglas: [], helcio: [], paes: [], garotinho: [], isquierdo: [], luizinho: [], sarah: [], salvino2024: [], salvino2026: [] };
+  for (const c of CANDIDATOS.filter((x) => campanhaDe(x) === ano)) {
     resultado[c.chave] = linhas
       .filter((l) => txt(l.ds_cargo) === c.cargo && txt(l.nr_votavel) === c.numero)
       .map((l) => ({
@@ -186,10 +260,20 @@ export async function carregarBairros(cdTse: string): Promise<Record<Candidato['
   return resultado;
 }
 
+/** Bairros de um municipio com os votos de cada candidato, juntando todas as campanhas da empresa. */
+export async function carregarBairros(cdTse: string): Promise<Record<Candidato['chave'], BairroVotos[]>> {
+  const resultado = await carregarBairrosAno(cdTse, campanhasDaEmpresa()[0] ?? 2026);
+  for (const ano of campanhasDaEmpresa().slice(1)) {
+    const parcial = await carregarBairrosAno(cdTse, ano);
+    for (const c of CANDIDATOS.filter((x) => campanhaDe(x) === ano)) resultado[c.chave] = parcial[c.chave];
+  }
+  return resultado;
+}
+
 /** Secoes de um bairro (local, endereco, zona/secao, votos), do maior para o menor voto. */
-export async function carregarSecoes(cdTse: string, bairro: string, cargo: string, numero: string): Promise<SecaoVotos[]> {
+export async function carregarSecoes(cdTse: string, bairro: string, cargo: string, numero: string, ano: Campanha = 2026): Promise<SecaoVotos[]> {
   const linhas = await buscarTudo(
-    (f, p) => eleicoes2026Candidato22001View.find(f, p),
+    (f, p) => VIEW_SECAO[ano].find(f, p),
     { cd_municipio: cdTse, nm_bairro: bairro, ds_cargo: cargo, nr_votavel: numero },
     'qt_votos',
   );

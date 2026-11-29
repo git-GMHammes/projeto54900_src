@@ -74,6 +74,12 @@ A rota índice (`/` e `/<slug>`) renderiza `pages/Home/CompanyHome.tsx`, que esc
 - **`jcfroes` (João Claudio E Foes, id 8, 2026-11-08, DEV, fora do seed):** Template 3, header/footer próprios (cópia do `default`),
   usuários `jcfroes.admin|user|guest` (senha igual ao usuário, e-mail `jcfroes.<perfil>@exemplo.com.br`), sem Home própria (fallback `default`).
   Detalhe em `README_modulo_template.md` (backend). `/jcfroes/v1/login` não testado em tela.
+- **`salvino-oliveira` (SALVINO OLIVEIRA, id 10, 2026-11-29, DEV, fora do seed):** Template 3, header/footer próprios (cópia do `default`),
+  usuários `salvino.admin|user|guest` (senha igual ao usuário, e-mail `salvino.<perfil>@exemplo.com.br`).
+  **Home própria (2026-11-29): `SalvinoOliveiraHome.tsx`**, uma Home única com o dashboard eleitoral das **duas campanhas** no mesmo painel
+  (Campanha 2024 = Vereador 55255; Campanha 2026 = Dep. Federal 5525, principal), ver `README_dashboard_eleicoes.md`.
+  Mapa SVG-2026 com **um candidato em duas campanhas** (2024 e 2026), ver `README_SVG_2026.md`. Detalhe em `README_modulo_template.md` (backend).
+  Home conferida em tela em `/salvino-oliveira` (2026-11-29).
 - **Empresa sem Home própria usa a da `default`**- **Empresa sem Home própria usa a da `default`** (fallback em `CompanyHome`): `/`, `/default` e
   `/drsergiopsicologo` mostram os cards.
 - **`tryikads` (`TryikadsHome.tsx`)** tem Home própria, construída aos poucos em **rows responsivas do Bootstrap**.

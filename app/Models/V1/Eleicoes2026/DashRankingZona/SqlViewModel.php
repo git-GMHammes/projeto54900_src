@@ -4,8 +4,16 @@ namespace App\Models\V1\Eleicoes2026\DashRankingZona;
 
 use App\Models\V1\BaseViewModel;
 
+/*
+CODE/REVIEW - Gustavo Hammes - 28-11-2026 - 14:34:08
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\app\Models\V1\Eleicoes2026\DashRankingZona\SqlViewModel.php
+LINHA ALTERADA - linha 16 neste arquivo editado:
+Era :  * Model da view view_dash_ranking_zona — Ranking de zonas por votos do candidato 22001 e por cargo.
+Ficou :  * Model da view view_dash_ranking_zona — Ranking de zonas por votos de cada candidato e por cargo.
+Motivo: Modulo renomeado de Candidato22001 para Votos1t2tRj: a tabela agora guarda votos de varios candidatos.
+*/
 /**
- * Model da view view_dash_ranking_zona — Ranking de zonas por votos do candidato 22001 e por cargo.
+ * Model da view view_dash_ranking_zona — Ranking de zonas por votos de cada candidato e por cargo.
  *
  * Sem coluna id e sem chave unica. Sem company_id: catalogo global, leitura pelo token especial das Eleicoes ou admin.
  */

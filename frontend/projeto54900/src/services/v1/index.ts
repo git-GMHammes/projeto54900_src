@@ -26,10 +26,23 @@ export { authService } from './auth.service';
 export { userManagerTable } from './userManager.table';
 export { userManagerView } from './userManager.view';
 export {
-  eleicoes2026Candidato22001View,
-  eleicoes2026Candidato22001MunicipioView,
-  eleicoes2026Candidato22001BairroView,
+  eleicoes2026Votos1t2tRjView,
+  eleicoes2026Votos1t2tRjMunicipioView,
+  eleicoes2026Votos1t2tRjBairroView,
 } from './eleicoes2026.view';
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:10:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\services\v1\index.ts
+BLOCO ADICIONADO - 5 linhas (41 a 45 neste arquivo editado): export { eleicoes2024Votos1t2tRjView, eleicoes2024Votos1t2tRjMunicipioView, eleicoes2024Votos1t2tRjBairroView } from './eleicoes2024.view';
+Antes de : } from './eleicoes2026.view';
+Depois de : export { userProfilesTable, userProfilesMe } from './userProfiles.table';
+Motivo: exportar no barrel os services de leitura de 2024 (campanha 2024 do mapa SVG-2026).
+*/
+export {
+  eleicoes2024Votos1t2tRjView,
+  eleicoes2024Votos1t2tRjMunicipioView,
+  eleicoes2024Votos1t2tRjBairroView,
+} from './eleicoes2024.view';
 export { userProfilesTable, userProfilesMe } from './userProfiles.table';
 export { userRolesTable } from './userRoles.table';
 export { uploadManagerTable } from './uploadManager.table';
@@ -114,14 +127,6 @@ export { serviceManagerView } from './serviceManager.view';
 export { serviceAttributesView } from './serviceAttributes.view';
 export { serviceOrderView } from './serviceOrder.view';
 export { serviceSummaryView } from './serviceSummary.view';
-/*
-CODE/REVIEW - Gustavo Hammes - 22-11-2026 - 13:55:55
-Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\services\v1\index.ts
-BLOCO ADICIONADO - 16 linhas (125 a 140 neste arquivo editado): comentario "// Health" e as 15 exportacoes dos services health*
-Antes de : export { serviceSummaryView } from './serviceSummary.view';
-Depois de : export { sgdTable } from './sgd.table';
-Motivo: exportar no barrel os services do modulo Health, usados pelas paginas por import de @/services/v1.
-*/
 // Health — saude: 7 tabelas (escrita) e 8 views (leitura)
 export { healthRegistrationsTable } from './healthRegistrations.table';
 export { healthPatientsTable } from './healthPatients.table';

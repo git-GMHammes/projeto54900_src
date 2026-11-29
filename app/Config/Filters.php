@@ -306,14 +306,6 @@ class Filters extends BaseFilters
                 'api/v1/company-members-view/*',
                 'api/v1/company-memberships-view/*',
                 'api/v1/company-users-companies-view/*',
-                /*
-                CODE/REVIEW - Gustavo Hammes - 22-11-2026 - 17:53:22
-                Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\app\Config\Filters.php
-                LINHA ADICIONADA - linha 317 neste arquivo editado: 'api/v1/health-user-identity-view/*',
-                Antes de : 'api/v1/company-users-companies-view/*',
-                Depois de : ],
-                Motivo: Identidade de saude so para superuser: a rota passa pelo filtro superuseronly (nem admin acessa).
-                */
                 'api/v1/health-user-identity-view/*',
             ],
         ],
@@ -327,6 +319,15 @@ class Filters extends BaseFilters
         'eleicoesauth' => [
             'before' => [
                 'api/v1/eleicoes2026-*/*',
+                /*
+                CODE/REVIEW - Gustavo Hammes - 28-11-2026 - 21:37:50
+                Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\app\Config\Filters.php
+                LINHA ADICIONADA - linha 330 neste arquivo editado: 'api/v1/eleicoes2024-*' + '/*' (no arquivo sem espaco; aqui separado para nao fechar o comentario),
+                Antes de : 'api/v1/eleicoes2026-*' + '/*' (idem),
+                Depois de : ],
+                Motivo: aplicar o filtro eleicoesauth (somente leitura) aos grupos eleicoes2024-*; sem ele a rota ficaria sem autenticacao.
+                */
+                'api/v1/eleicoes2024-*/*',
             ],
         ],
         // Log de auditoria: grava uma linha por chamada de api/v1/* depois da resposta (Config/AuditLog.php).

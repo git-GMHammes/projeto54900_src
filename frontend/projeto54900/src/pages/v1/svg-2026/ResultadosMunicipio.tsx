@@ -7,6 +7,15 @@
 import { useEffect, useState } from 'react';
 
 import {
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:40:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\ResultadosMunicipio.tsx
+LINHA ADICIONADA - linha 18 neste arquivo editado: campanhaDe,
+Antes de : import {
+Depois de :   CANDIDATOS,
+Motivo: importar o ano da campanha do candidato.
+*/
+  campanhaDe,
   CANDIDATOS,
   COL_CANDIDATO,
   SEM_BAIRRO,
@@ -16,6 +25,15 @@ import {
   formatarVotos,
   urlFoto,
   type BairroVotos,
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:40:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\ResultadosMunicipio.tsx
+LINHA ADICIONADA - linha 36 neste arquivo editado: type Campanha,
+Antes de :   type BairroVotos,
+Depois de :   type Candidato,
+Motivo: tipo do ano da campanha usado em TabelaSecoes.
+*/
+  type Campanha,
   type Candidato,
   type SecaoVotos,
 } from './eleicoes2026';
@@ -29,20 +47,44 @@ function mensagemErro(err: unknown): string {
     : 'Não foi possível carregar os votos.';
 }
 
-function TabelaSecoes({ cdTse, bairro, cargo, numero }: { cdTse: string; bairro: string; cargo: string; numero: string }) {
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:40:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\ResultadosMunicipio.tsx
+LINHA ALTERADA - linha 58 neste arquivo editado:
+Era : function TabelaSecoes({ cdTse, bairro, cargo, numero }: { cdTse: string; bairro: string; cargo: string; numero: string }) {
+Ficou : function TabelaSecoes({ cdTse, bairro, cargo, numero, campanha }: { cdTse: string; bairro: string; cargo: string; numero: string; campanha: Campanha }) {
+Motivo: as secoes sao lidas da view do ano da campanha.
+*/
+function TabelaSecoes({ cdTse, bairro, cargo, numero, campanha }: { cdTse: string; bairro: string; cargo: string; numero: string; campanha: Campanha }) {
   const [secoes, setSecoes] = useState<SecaoVotos[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
     let ativo = true;
-    carregarSecoes(cdTse, bairro, cargo, numero)
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:40:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\ResultadosMunicipio.tsx
+LINHA ALTERADA - linha 72 neste arquivo editado:
+Era :     carregarSecoes(cdTse, bairro, cargo, numero)
+Ficou :     carregarSecoes(cdTse, bairro, cargo, numero, campanha)
+Motivo: passar o ano da campanha ao loader.
+*/
+    carregarSecoes(cdTse, bairro, cargo, numero, campanha)
       .then((s) => { if (ativo) setSecoes(s); })
       .catch((err: unknown) => {
         console.error('[Svg2026] Falha ao carregar seções:', err);
         if (ativo) setErro(mensagemErro(err));
       });
     return () => { ativo = false; };
-  }, [cdTse, bairro, cargo, numero]);
+/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:40:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\ResultadosMunicipio.tsx
+LINHA ALTERADA - linha 87 neste arquivo editado:
+Era :   }, [cdTse, bairro, cargo, numero]);
+Ficou :   }, [cdTse, bairro, cargo, numero, campanha]);
+Motivo: o efeito depende tambem do ano.
+*/
+  }, [cdTse, bairro, cargo, numero, campanha]);
 
   if (erro) return <div className="small text-danger px-2 py-1">{erro}</div>;
   if (!secoes) return <div className="small text-muted px-2 py-1">Carregando seções...</div>;
@@ -90,6 +132,15 @@ function CardCandidato({ candidato, cdTse, bairros }: { candidato: Candidato; cd
           height={64}
         />
         <div className="fw-semibold mt-1">{candidato.nome}</div>
+{/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:40:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\ResultadosMunicipio.tsx
+LINHA ADICIONADA - linha 143 neste arquivo editado: {candidato.rotulo && <div className="badge text-bg-primary mb-1">{candidato.rotulo}</div>}
+Antes de :         <div className="fw-semibold mt-1">{candidato.nome}</div>
+Depois de :         <span className="badge text-bg-secondary">{formatarVotos(total)}</span>
+Motivo: identificar a campanha (2024/2026) do card quando o mesmo candidato tem duas.
+*/}
+        {candidato.rotulo && <div className="badge text-bg-primary mb-1">{candidato.rotulo}</div>}
         <span className="badge text-bg-secondary">{formatarVotos(total)}</span>
       </div>
       <div className="list-group list-group-flush overflow-auto" style={{ maxHeight: '60vh' }}>
@@ -114,7 +165,15 @@ function CardCandidato({ candidato, cdTse, bairros }: { candidato: Candidato; cd
               )}
               {expandido && (
                 <div className="bg-body-tertiary px-2 pb-2">
-                  <TabelaSecoes cdTse={cdTse} bairro={b.bairro} cargo={candidato.cargo} numero={candidato.numero} />
+{/*
+CODE/REVIEW - Gustavo Hammes - 29-11-2026 - 13:40:00
+Arquivo: C:\laragon\www\php\habilidade\projeto54900\src\frontend\projeto54900\src\pages\v1\svg-2026\ResultadosMunicipio.tsx
+LINHA ALTERADA - linha 176 neste arquivo editado:
+Era :                   <TabelaSecoes cdTse={cdTse} bairro={b.bairro} cargo={candidato.cargo} numero={candidato.numero} />
+Ficou :                   <TabelaSecoes cdTse={cdTse} bairro={b.bairro} cargo={candidato.cargo} numero={candidato.numero} campanha={campanhaDe(candidato)} />
+Motivo: passar a campanha do candidato a tabela de secoes.
+*/}
+                  <TabelaSecoes cdTse={cdTse} bairro={b.bairro} cargo={candidato.cargo} numero={candidato.numero} campanha={campanhaDe(candidato)} />
                 </div>
               )}
             </div>
